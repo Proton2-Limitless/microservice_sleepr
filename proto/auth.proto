@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package auth;
+
+service AuthService {
+  rpc Authenticate (Authentication) returns (UserMessage) {} //rpc is remote procedure call
+}
+
+message Authentication { // Authentication is the request message containing the authentication token
+  string Authentication = 1;
+}
+
+message UserMessage { // UserMessage is the response message containing user details
+  string id = 1; // number is for mapping field numbers in protobuf
+  string email = 2;
+  string password = 3;
+  repeated string roles = 4;
+}

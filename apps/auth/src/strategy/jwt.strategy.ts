@@ -16,7 +16,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       jwtFromRequest: ExtractJwt.fromExtractors([
         (request: any) => {
           console.log('Request:', request); // Debugging line
-          return request.cookies?.Authentication ?? request.Authentication;
+          return request.cookies?.Authentication ?? request.Authentication ?? request.headers['authentication'];
         },
       ]),
       secretOrKey: configService.get<string>('JWT_SECRET')!,

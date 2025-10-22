@@ -2,25 +2,26 @@ import {
   IsCreditCard,
   IsNotEmpty,
   IsNumber,
-  IsOptional,
+  // IsOptional,
   IsString,
 } from 'class-validator';
+import { CardMessage } from '../types';
 
-export class CardDto {
+export class CardDto implements CardMessage {
   @IsString()
   @IsNotEmpty()
-  cvc?: string;
+  cvc: string;
 
   @IsNumber()
-  exp_month?: number;
+  expMonth: number;
 
   @IsNumber()
-  exp_year?: number;
+  expYear: number;
 
   @IsCreditCard()
-  number?: string;
+  number: string;
 
-  @IsString()
-  @IsOptional()
-  token?: string;
+  // @IsString()
+  // @IsOptional()
+  // token?: string;
 }
