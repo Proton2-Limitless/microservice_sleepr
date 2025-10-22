@@ -12,6 +12,11 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import Joi from 'joi';
 import { ClientsModule, Transport } from '@nestjs/microservices';
 import { Reservation } from './reservations/entities/reservation.entity';
+import { GraphQLModule } from '@nestjs/graphql';
+import {
+  ApolloFederationDriver,
+  ApolloFederationDriverConfig,
+} from '@nestjs/apollo';
 
 @Module({
   imports: [
@@ -20,6 +25,12 @@ import { Reservation } from './reservations/entities/reservation.entity';
       // { name: ReservationDocument.name, schema: ReservationSchema },
       Reservation,
     ]),
+    GraphQLModule.forRoot<ApolloFederationDriverConfig>({
+      driver: ApolloFederationDriver,
+      autoSchemaFile: {
+        federation: 2,
+      },
+    }),
     // LoggerModule.forRoot({
     //   pinoHttp: {
     //     transport: {
@@ -68,6 +79,6 @@ import { Reservation } from './reservations/entities/reservation.entity';
     ]),
   ],
   controllers: [ReservationsController],
-  providers: [ReservationsService, ReservationRepository],
+  providers: [ReservationsService, ReservationRepository, ReservationsResolver],
 })
 export class ReservationsModule {}
